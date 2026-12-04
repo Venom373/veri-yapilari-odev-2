@@ -10,6 +10,8 @@
 #ifndef IKILI_ARAMA_AGACI_H
 #define IKILI_ARAMA_AGACI_H
 
+#include "AvlAgaci.h"
+
 class IkiliAramaAgaci
 {
 public:
@@ -21,16 +23,21 @@ public:
 
     void ekle(int deger);
     int yukseklik() const;
+    int enCokAvlYapragi() const;
 
 private:
     struct Dugum
     {
+        explicit Dugum(int sayi);
+
         int deger;
         Dugum* sol;
         Dugum* sag;
+        AvlAgaci bolenler;
     };
 
     static int altAgacYuksekligi(const Dugum* dugum);
+    static int enCokAvlYapragi(const Dugum* dugum);
     static void altAgaciSil(Dugum* dugum);
 
     Dugum* kok;

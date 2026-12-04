@@ -2,14 +2,25 @@
 
 Bu çalışma, `Data.txt` dosyasındaki satırları ikili arama ağacı ve AVL kullanarak bir cümleye dönüştürür. Aşağıdaki liste geliştirme planıdır.
 
-- [ ] İkili arama ağacı (BST). Sayıları giriş sırasıyla ekle. `7`, `20 18 65 4` ve `4 18 20 65` için yüksekliklerin sırasıyla 0, 2 ve 3 olduğunu kontrol et.
-- [ ] AVL. Ekleme ve dört dönüş durumunu dene. `20` için `10, 5, 4, 2` bölenlerini ekle ve 2 yaprak elde et. Asal sayıda 0 yaprak bekle.
+- [x] İkili arama ağacı (BST). Sayıları giriş sırasıyla ekle. `7`, `20 18 65 4` ve `4 18 20 65` için yüksekliklerin sırasıyla 0, 2 ve 3 olduğunu kontrol et.
+- [x] AVL. Ekleme ve dört dönüş durumunu dene. `20` için `10, 5, 4, 2` bölenlerini ekle ve 2 yaprak elde et. Asal sayıda 0 yaprak bekle.
 - [ ] Satır çözümleme. BST yüksekliği ile en büyük AVL yaprak sayısını topla. Örnek satırdan `E`, temsil değeri 32 olduğunda boşluk bekle.
 - [ ] Karakter, kelime ve cümle. Kelimeyi ayıran boşluğu işle ve dosya bitince son kelimeyi ekle.
 - [ ] Dosya ve uçtan uca test. Örnek `Data.txt` ile videodaki çıktıyı karşılaştır. Büyük dosyayı ve dengesiz bir BST oluşturan sıralı girdiyi dene.
 - [ ] Teslim. Windows'ta `mingw32-make` ile derleme ve çalıştırmayı doğrula. PDF raporu ve klasör düzenini kontrol edip teslim arşivini hazırla.
 
 Her doğrulanan aşama, kısa bir açıklamayla ayrı bir commit olarak `main` dalına gönderilir.
+
+## BST ve AVL kontrollerini çalıştırma
+
+Proje klasöründe BST ve AVL kontrollerini ayrı ayrı derleyip çalıştır.
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Iinclude tests/bst_kontrol.cpp src/IkiliAramaAgaci.cpp src/AvlAgaci.cpp -o /tmp/odev2-bst-kontrol
+/tmp/odev2-bst-kontrol
+g++ -std=c++17 -Wall -Wextra -Iinclude tests/avl_kontrol.cpp src/IkiliAramaAgaci.cpp src/AvlAgaci.cpp -o /tmp/odev2-avl-kontrol
+/tmp/odev2-avl-kontrol
+```
 
 ## Teslim biçimi
 
