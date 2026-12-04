@@ -1,2 +1,18 @@
-# veri-yapilari-odev-2
-Veri Yapıları 2. ödevi. C++ ile ikili arama ağacı ve AVL çalışması.
+# Veri Yapıları 2. Ödev
+
+Bu çalışma, `Data.txt` dosyasındaki satırları ikili arama ağacı ve AVL kullanarak bir cümleye dönüştürür. Aşağıdaki liste geliştirme planıdır.
+
+- [ ] İkili arama ağacı (BST). Sayıları giriş sırasıyla ekle. `7`, `20 18 65 4` ve `4 18 20 65` için yüksekliklerin sırasıyla 0, 2 ve 3 olduğunu kontrol et.
+- [ ] AVL. Ekleme ve dört dönüş durumunu dene. `20` için `10, 5, 4, 2` bölenlerini ekle ve 2 yaprak elde et. Asal sayıda 0 yaprak bekle.
+- [ ] Satır çözümleme. BST yüksekliği ile en büyük AVL yaprak sayısını topla. Örnek satırdan `E`, temsil değeri 32 olduğunda boşluk bekle.
+- [ ] Karakter, kelime ve cümle. Kelimeyi ayıran boşluğu işle ve dosya bitince son kelimeyi ekle.
+- [ ] Dosya ve uçtan uca test. Örnek `Data.txt` ile videodaki çıktıyı karşılaştır. Büyük dosyayı ve dengesiz bir BST oluşturan sıralı girdiyi dene.
+- [ ] Teslim. Windows'ta `mingw32-make` ile derleme ve çalıştırmayı doğrula. PDF raporu ve klasör düzenini kontrol edip teslim arşivini hazırla.
+
+Her doğrulanan aşama, kısa bir açıklamayla ayrı bir commit olarak `main` dalına gönderilir.
+
+## Teslim biçimi
+
+- Son teslim 6 Aralık 2026 Pazar, 23.50 (Türkiye saati).
+- C++ kaynakları `src` altında, başlıklar `include` altında. Her sınıfın başlık ve kaynak dosyası ayrı, metot gövdeleri kaynak dosyada. Hazır veya şablon veri yapısı kullanılmaz.
+- Paket kökünde `Data.txt`, `makefile`, `benioku.txt` ve `src`, `include`, `lib`, `bin`, `doc` klasörleri bulunur. Rapor PDF, 1–2 sayfa ve en fazla 12 punto olur.
