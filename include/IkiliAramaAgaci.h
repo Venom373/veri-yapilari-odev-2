@@ -24,6 +24,7 @@ public:
     void ekle(int deger);
     int yukseklik() const;
     int enCokAvlYapragi() const;
+    int temsilDegeri() const;
 
 private:
     struct Dugum

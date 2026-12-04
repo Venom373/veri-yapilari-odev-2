@@ -73,6 +73,11 @@ int IkiliAramaAgaci::yukseklik() const
     return altAgacYuksekligi(kok);
 }
 
+int IkiliAramaAgaci::temsilDegeri() const
+{
+    return yukseklik() + enCokAvlYapragi();
+}
+
 int IkiliAramaAgaci::altAgacYuksekligi(const Dugum* dugum)
 {
     if (dugum == nullptr) {
