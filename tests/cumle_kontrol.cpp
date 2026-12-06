@@ -3,7 +3,7 @@
  * @description Son kelimenin ve farklı konumlardaki boşlukların çıktıda kaldığını sınar.
  * @course Veri Yapıları, 1. öğretim, B grubu
  * @assignment Ödev 2
- * @date 04.12.2026
+ * @date 27.11.2026
  * @author Serhat Yıldız, serhat.yildiz6@ogr.sakarya.edu.tr
  */
 
