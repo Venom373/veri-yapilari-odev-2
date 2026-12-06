@@ -32,6 +32,7 @@ jobs:
           install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make
 
       - name: MinGW ile derle ve örnek dosyayı çalıştır
+        timeout-minutes: 2
         shell: pwsh
         env:
           MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}

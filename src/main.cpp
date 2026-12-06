@@ -18,7 +18,7 @@
 
 #ifdef _WIN32
 #include <conio.h>
-#include <io.h>
+#include <windows.h>
 #else
 #include <unistd.h>
 #endif
@@ -70,7 +70,8 @@ SatirDurumu satiriOku(std::istream& dosya, IkiliAramaAgaci& agac)
 void cikisTusunuBekle()
 {
 #ifdef _WIN32
-    if (_isatty(_fileno(stdin))) {
+    DWORD konsolModu = 0;
+    if (GetConsoleMode(GetStdHandle(STD_INPUT_HANDLE), &konsolModu)) {
         std::cout << "Cikmak icin bir tusa basin." << std::endl;
         _getch();
     }
