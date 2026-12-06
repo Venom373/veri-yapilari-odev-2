@@ -7,7 +7,7 @@ Bu çalışma, `Data.txt` dosyasındaki satırları ikili arama ağacı ve AVL k
 - [x] Satır çözümleme. BST yüksekliği ile en büyük AVL yaprak sayısını topla. Örnek satırdan `E`, temsil değeri 32 olduğunda boşluk bekle.
 - [x] Karakter, kelime ve cümle. Karakter ve kelimeleri kendi bağlı listelerinde tut. Son kelimeyi ve boşlukları çıktıda koru.
 - [x] Dosya ve uçtan uca test. Örnek `Data.txt` ile videodaki çıktıyı karşılaştır. Büyük dosyayı ve dengesiz bir BST oluşturan sıralı girdiyi dene.
-- [ ] Teslim. Windows'ta `mingw32-make` ile derleme ve çalıştırmayı doğrula. PDF raporu ve klasör düzenini kontrol edip teslim arşivini hazırla.
+- [x] Teslim paketini hazırla. Windows'ta `mingw32-make` ile derleme ve örnek çıktı doğrulandı. PDF raporu ve ZIP düzeni kontrol edildi.
 
 Her doğrulanan aşama, kısa bir açıklamayla ayrı bir commit olarak `main` dalına gönderilir.
 
@@ -39,6 +39,10 @@ g++ -std=c++17 -Wall -Wextra -Iinclude tests/satir_kontrol.cpp src/IkiliAramaAga
 g++ -std=c++17 -Wall -Wextra -Iinclude tests/cumle_kontrol.cpp src/Cumle.cpp src/Kelime.cpp src/Karakter.cpp -o /tmp/odev2-cumle-kontrol
 /tmp/odev2-cumle-kontrol
 ```
+
+## Son doğrulama
+
+Teslim paketindeki kaynaklar `89f7c71` kaydına aittir. Windows çıktıları [MinGW-w64 testinden](https://github.com/Venom373/veri-yapilari-odev-2/actions/runs/47590794306) alındı. Örnek dosya ve 9.998 sıralı sayılık girdi bu ortamda geçti. Teslim ZIP'i açılıp dosya yapısı kontrol edildi ve çıkan kaynaklar Linux'ta yeniden derlendi.
 
 ## Teslim biçimi
 
