@@ -1,0 +1,11 @@
+Veri Yapıları 2. Ödev
+
+Data.txt ve makefile dosyalarının bulunduğu klasörde terminal açın.
+Windows'ta MinGW-w64 ile mingw32-make komutunu verin.
+Linux'ta make komutunu verin.
+Bu komutlar programı derler, ardından çalıştırır. Yalnızca derleme için
+komutun sonuna build yazabilirsiniz.
+
+Program Data.txt dosyasını açtığınız çalışma klasöründen okur.
+Örnek çıktı STOP USING AI TO LEARN CODING cümlesidir.
+Cümle ekrana geldikten sonra program Windows'ta bir tuş, Linux'ta Enter bekler.

@@ -11,13 +11,17 @@ Bu çalışma, `Data.txt` dosyasındaki satırları ikili arama ağacı ve AVL k
 
 Her doğrulanan aşama, kısa bir açıklamayla ayrı bir commit olarak `main` dalına gönderilir.
 
-## Linux'ta çalıştırma
+## Derleme ve çalıştırma
 
-Proje klasöründe aşağıdaki komutlarla programı derle ve çalıştır.
+Linux'ta proje klasöründen `make`, Windows'ta MinGW-w64 araçlarıyla aynı klasörden `mingw32-make` çalıştır. Varsayılan hedef önce derler, ardından programı başlatır.
 
-```bash
-g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o /tmp/veri-yapilari-odev-2 && /tmp/veri-yapilari-odev-2
-```
+| İşlem | Linux | Windows |
+|---|---|---|
+| Derle ve çalıştır | `make` | `mingw32-make` |
+| Yalnızca derle | `make build` | `mingw32-make build` |
+| Derleme çıktılarını temizle | `make clean` | `mingw32-make clean` |
+
+Nesne dosyaları `lib/`, program ise `bin/` içine yazılır. Aynı proje dizinini iki işletim sisteminde kullanırsan ilk derlemede `make -B` veya `mingw32-make -B` ile kaynakları yeniden derle.
 
 Program çalışma klasöründeki `Data.txt` dosyasını okur. Her dolu satır bir karakter üretir. Boş veya yalnız boşluk içeren satırlar atlanır. Geçersiz girdi olursa program satır numarasını bildirir. Garuda terminalinde çıktıyı gördükten sonra Enter ile kapatabilirsin.
 

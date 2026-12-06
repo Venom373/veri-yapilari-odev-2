@@ -1,0 +1,78 @@
+name: MinGW-w64 derleme kontrolü
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mingw.yml'
+      - 'Data.txt'
+      - 'makefile'
+      - 'include/**'
+      - 'src/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: msys2/setup-msys2@v2
+        id: msys2
+        with:
+          msystem: UCRT64
+          release: false
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make
+
+      - name: MinGW ile derle ve örnek dosyayı çalıştır
+        shell: pwsh
+        env:
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
+        run: |
+          $env:Path = (Join-Path $env:MSYS2_LOCATION 'ucrt64\bin') + ';' + $env:Path
+          g++ --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          mingw32-make --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $cikti = cmd.exe /D /C 'mingw32-make -j2 < NUL'
+          $sonuc = $LASTEXITCODE
+          $cikti | Write-Output
+          if ($sonuc -ne 0 -or $cikti -notcontains 'STOP USING AI TO LEARN CODING') {
+              throw 'MinGW derlemesi veya ornek dosya ciktisi gecmedi.'
+          }
+          if (@(Get-ChildItem lib -Filter *.o).Count -ne 6) {
+              throw 'Alti nesne dosyasi bekleniyor.'
+          }
+
+      - name: Sıralı büyük girdiyi sınama
+        shell: pwsh
+        run: |
+          $program = (Resolve-Path 'bin/odev2.exe').Path
+          $deneme = Join-Path $env:RUNNER_TEMP 'odev2-sirali'
+          New-Item -ItemType Directory -Force $deneme | Out-Null
+          Set-Content -Encoding ascii -Path (Join-Path $deneme 'Data.txt') -Value ((2..9999) -join ' ')
+          Push-Location $deneme
+          try {
+              $cikti = '' | & $program
+              if ($LASTEXITCODE -ne 0 -or $cikti -ne 'S') {
+                  throw '9.998 sirali sayidan beklenen S ciktisi elde edilemedi.'
+              }
+              'GECTI: 9.998 sirali sayi'
+          } finally {
+              Pop-Location
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mingw-w64-derleme
+          if-no-files-found: error
+          path: |
+            bin/odev2.exe
+            lib/*.o
