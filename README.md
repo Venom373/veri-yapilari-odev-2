@@ -6,10 +6,20 @@ Bu çalışma, `Data.txt` dosyasındaki satırları ikili arama ağacı ve AVL k
 - [x] AVL. Ekleme ve dört dönüş durumunu dene. `20` için `10, 5, 4, 2` bölenlerini ekle ve 2 yaprak elde et. Asal sayıda 0 yaprak bekle.
 - [x] Satır çözümleme. BST yüksekliği ile en büyük AVL yaprak sayısını topla. Örnek satırdan `E`, temsil değeri 32 olduğunda boşluk bekle.
 - [x] Karakter, kelime ve cümle. Karakter ve kelimeleri kendi bağlı listelerinde tut. Son kelimeyi ve boşlukları çıktıda koru.
-- [ ] Dosya ve uçtan uca test. Örnek `Data.txt` ile videodaki çıktıyı karşılaştır. Büyük dosyayı ve dengesiz bir BST oluşturan sıralı girdiyi dene.
+- [x] Dosya ve uçtan uca test. Örnek `Data.txt` ile videodaki çıktıyı karşılaştır. Büyük dosyayı ve dengesiz bir BST oluşturan sıralı girdiyi dene.
 - [ ] Teslim. Windows'ta `mingw32-make` ile derleme ve çalıştırmayı doğrula. PDF raporu ve klasör düzenini kontrol edip teslim arşivini hazırla.
 
 Her doğrulanan aşama, kısa bir açıklamayla ayrı bir commit olarak `main` dalına gönderilir.
+
+## Linux'ta çalıştırma
+
+Proje klasöründe aşağıdaki komutlarla programı derle ve çalıştır.
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o /tmp/veri-yapilari-odev-2 && /tmp/veri-yapilari-odev-2
+```
+
+Program çalışma klasöründeki `Data.txt` dosyasını okur. Her dolu satır bir karakter üretir. Boş veya yalnız boşluk içeren satırlar atlanır. Geçersiz girdi olursa program satır numarasını bildirir. Garuda terminalinde çıktıyı gördükten sonra Enter ile kapatabilirsin.
 
 ## Geliştirme kontrollerini çalıştırma
 
@@ -20,9 +30,9 @@ g++ -std=c++17 -Wall -Wextra -Iinclude tests/bst_kontrol.cpp src/IkiliAramaAgaci
 /tmp/odev2-bst-kontrol
 g++ -std=c++17 -Wall -Wextra -Iinclude tests/avl_kontrol.cpp src/IkiliAramaAgaci.cpp src/AvlAgaci.cpp -o /tmp/odev2-avl-kontrol
 /tmp/odev2-avl-kontrol
-g++ -std=c++17 -Wall -Wextra -Iinclude tests/satir_kontrol.cpp src/*.cpp -o /tmp/odev2-satir-kontrol
+g++ -std=c++17 -Wall -Wextra -Iinclude tests/satir_kontrol.cpp src/IkiliAramaAgaci.cpp src/AvlAgaci.cpp src/Karakter.cpp -o /tmp/odev2-satir-kontrol
 /tmp/odev2-satir-kontrol
-g++ -std=c++17 -Wall -Wextra -Iinclude tests/cumle_kontrol.cpp src/*.cpp -o /tmp/odev2-cumle-kontrol
+g++ -std=c++17 -Wall -Wextra -Iinclude tests/cumle_kontrol.cpp src/Cumle.cpp src/Kelime.cpp src/Karakter.cpp -o /tmp/odev2-cumle-kontrol
 /tmp/odev2-cumle-kontrol
 ```
 
