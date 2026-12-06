@@ -12,13 +12,25 @@
 #include <algorithm>
 
 IkiliAramaAgaci::IkiliAramaAgaci()
-    : kok(nullptr)
+    : kok(nullptr), agacYuksekligi(-1), enFazlaBolenYapragi(0)
 {
 }
 
 IkiliAramaAgaci::~IkiliAramaAgaci()
 {
-    altAgaciSil(kok);
+    while (kok != nullptr) {
+        if (kok->sol != nullptr) {
+            // Sağ dönüşle sol alt ağacı silme sırasının önüne al.
+            Dugum* solAltKok = kok->sol;
+            kok->sol = solAltKok->sag;
+            solAltKok->sag = kok;
+            kok = solAltKok;
+        } else {
+            Dugum* silinecek = kok;
+            kok = kok->sag;
+            delete silinecek;
+        }
+    }
 }
 
 IkiliAramaAgaci::Dugum::Dugum(int sayi)
@@ -44,6 +56,7 @@ void IkiliAramaAgaci::ekle(int deger)
 {
     Dugum* simdiki = kok;
     Dugum* ebeveyn = nullptr;
+    int derinlik = 0;
 
     while (simdiki != nullptr) {
         if (deger == simdiki->deger) {
@@ -51,6 +64,7 @@ void IkiliAramaAgaci::ekle(int deger)
         }
 
         ebeveyn = simdiki;
+        ++derinlik;
         if (deger < simdiki->deger) {
             simdiki = simdiki->sol;
         } else {
@@ -66,52 +80,22 @@ void IkiliAramaAgaci::ekle(int deger)
     } else {
         ebeveyn->sag = yeni;
     }
+
+    agacYuksekligi = std::max(agacYuksekligi, derinlik);
+    enFazlaBolenYapragi = std::max(enFazlaBolenYapragi, yeni->bolenler.yaprakSayisi());
 }
 
 int IkiliAramaAgaci::yukseklik() const
 {
-    return altAgacYuksekligi(kok);
+    return agacYuksekligi;
+}
+
+int IkiliAramaAgaci::enCokAvlYapragi() const
+{
+    return enFazlaBolenYapragi;
 }
 
 int IkiliAramaAgaci::temsilDegeri() const
 {
     return yukseklik() + enCokAvlYapragi();
-}
-
-int IkiliAramaAgaci::altAgacYuksekligi(const Dugum* dugum)
-{
-    if (dugum == nullptr) {
-        return -1;
-    }
-
-    const int solYukseklik = altAgacYuksekligi(dugum->sol);
-    const int sagYukseklik = altAgacYuksekligi(dugum->sag);
-    return 1 + std::max(solYukseklik, sagYukseklik);
-}
-
-int IkiliAramaAgaci::enCokAvlYapragi() const
-{
-    return enCokAvlYapragi(kok);
-}
-
-int IkiliAramaAgaci::enCokAvlYapragi(const Dugum* dugum)
-{
-    if (dugum == nullptr) {
-        return 0;
-    }
-
-    const int solEnCok = enCokAvlYapragi(dugum->sol);
-    const int sagEnCok = enCokAvlYapragi(dugum->sag);
-    return std::max(dugum->bolenler.yaprakSayisi(), std::max(solEnCok, sagEnCok));
-}
-
-void IkiliAramaAgaci::altAgaciSil(Dugum* dugum)
-{
-    if (dugum == nullptr) {
-        return;
-    }
-
-    altAgaciSil(dugum->sol);
-    altAgaciSil(dugum->sag);
-    delete dugum;
 }

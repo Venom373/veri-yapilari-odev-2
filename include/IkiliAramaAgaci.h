@@ -37,11 +37,9 @@ private:
         AvlAgaci bolenler;
     };
 
-    static int altAgacYuksekligi(const Dugum* dugum);
-    static int enCokAvlYapragi(const Dugum* dugum);
-    static void altAgaciSil(Dugum* dugum);
-
     Dugum* kok;
+    int agacYuksekligi;
+    int enFazlaBolenYapragi;
 };
 
 #endif
